@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prin [อายุ 26] - AI Developer Portfolio</title>
+    <link rel="stylesheet" href="styles.css"> </head>
+<body>
+
+    <header class="main-header">
+        <h1>Prin H. | AI Dev.</h1>
+        <nav>
+            <a href="#project-1">Project 1</a>
+            <a href="#project-2">Project 2</a>
+            <a href="#project-3">Project 3</a>
+        </nav>
+    </header>
+
+    <main>
+  
+        <section class="hero">
+            <img src="profile.jpg" alt="Prin H. AI Deve;oper Profile Pictuer" class="profile-img">
+            <h2>Building Production-Ready AI: From Research to Deployment</h2>
+            <p>สวัสดีครับ ผม Prin นักพัฒนา **Machine Learning** และ **Deep Learning** ที่เชี่ยวชาญในการเปลี่ยนโมเดลทางทฤษฎี (เช่น CNN และ Logistic Regression) ให้กลายเป็นโซลูชันที่ใช้งานได้จริงในระดับ Production โดยเน้นการสร้าง API ที่รวดเร็วและน่าเชื่อถือผ่านเทคนิค **MLOps**</p>
+            <p>ทักษะหลัก: Python, PyTorch, Scikit-learn, Pandas, Flask, MLOps, Data Engineering</p>
+        </section>
+        <section id="project-1" class="day-section project-card">
+            <div class="content-wrapper">
+                <h3>Project 1: Customer Churn Prediction Model (Scikit-learn)</h3>
+                <p class="project-description">โปรเจกต์นี้เป็นการสาธิตการสร้างโมเดล Machine Learning (Logistic Regression) เพื่อทำนายการเลิกใช้บริการของลูกค้า (Customer Churn) โดยใช้ชุดข้อมูล Telecom สาธารณะ โฟกัสไปที่การทำ **Feature Engineering** และการปรับสมดุลของข้อมูล (**SMOTE**) เพื่อให้ได้โมเดลที่มีประสิทธิภาพในการระบุลูกค้ากลุ่มเสี่ยง</p>
+                
+                <pre class="code-example">
+                    <code>
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+# ... (สมมติว่ามีการโหลดและ Preprocessing ข้อมูลแล้ว)
+
+# แบ่งชุดข้อมูล
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# เทรนโมเดล
+model = LogisticRegression(solver='liblinear', random_state=42)
+model.fit(X_train, y_train)
+
+# ประเมินผล
+y_pred = model.predict(X_test)
+print(f"Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+print(classification_report(y_test, y_pred))
+                    </code>
+                </pre>
+
+                <div class="project-actions">
+                    <a href="https://github.com/PrinH/churn-prediction-model" target="_blank" class="btn primary-btn">View Code (GitHub)</a>
+                    <a href="https://churn-demo.vercel.add/" target="_blank" class="btn secondary-btn">Live Demo (ถ้ามี)</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="project-2" class="day-section project-card">
+            <div class="content-wrapper">
+                <h3>Project 2: Custom Image Recognition with PyTorch (CNN)</h3>
+                <p class="project-description">พัฒนา Convolutional Neural Network (CNN) สำหรับงานจำแนกภาพถ่ายเฉพาะทาง (เช่น การจำแนกชนิดของดอกไม้ หรือตำหนิบนพื้นผิวอุตสาหกรรม) โครงการนี้เน้นการสร้าง **สถาปัตยกรรมโมเดลแบบกำหนดเอง (Custom Architecture)** และการใช้ **PyTorch DataLoader** เพื่อจัดการชุดข้อมูลขนาดใหญ่ได้อย่างมีประสิทธิภาพ</p>
+                
+                <pre class="code-example">
+                    <code>
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class SimpleCNN(nn.Module):
+    def __init__(self):
+        super(SimpleCNN, self).__init__()
+        # Convolutional Layer 1
+        self.conv1 = nn.Conv2d(in_channels=3, out_channels=16, kernel_size=5, padding=2)
+        self.pool = nn.MaxPool2d(kernel_size=2, stride=2)
+        # Convolutional Layer 2
+        self.conv2 = nn.Conv2d(16, 32, kernel_size=5, padding=2)
+        # Fully Connected Layer
+        self.fc1 = nn.Linear(32 * 8 * 8, 10) # ขึ้นอยู่กับขนาดรูปภาพเข้า
+
+    def forward(self, x):
+        x = self.pool(F.relu(self.conv1(x)))
+        x = self.pool(F.relu(self.conv2(x)))
+        x = x.view(-1, 32 * 8 * 8)
+        x = self.fc1(x)
+        return x
+                    </code>
+                </pre>
+                
+                <div class="project-actions">
+                    <a href="https://github.com/PrinH/churn-prediction-model"  target="_blank" class="btn primary-btn">View Code (GitHub)</a>
+                    <a href="https://churn-demo.vercel.add/"  target="_blank" class="btn secondary-btn">Live Demo (ถ้ามี)</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="project-3" class="day-section project-card">
+            <div class="content-wrapper">
+                <h3>Project 3: Deploying Models as REST APIs (MLOps)</h3>
+                <p class="project-description">การนำโมเดล AI ที่เทรนแล้ว (เช่น โมเดลการจำแนกประเภทจาก Project 1) ไปใช้งานจริงในสภาพแวดล้อม Production ผ่าน API ด้วยเฟรมเวิร์ก **Flask** โครงการนี้เน้นที่การจัดเก็บโมเดล (using **pickle**), การรับส่งข้อมูลแบบ **JSON**, และการจัดการ Endpoint สำหรับการทำนายแบบ Real-time</p>
+                
+                <pre class="code-example">
+                    <code>
+from flask import Flask, request, jsonify
+import pickle
+import numpy as np
+
+app = Flask(__name__)
+
+# โหลดโมเดลที่ถูกเทรนและบันทึกไว้
+try:
+    with open('model.pkl', 'rb') as f:
+        model = pickle.load(f)
+except FileNotFoundError:
+    model = None # ควรจัดการข้อผิดพลาดในสภาพแวดล้อมจริง
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    if model is None:
+        return jsonify({'error': 'Model not loaded'}), 500
+        
+    data = request.get_json(force=True)
+    # สมมติว่าอินพุตเป็นลิสต์ของฟีเจอร์
+    prediction = model.predict([data['features']]) 
+    
+    return jsonify({
+        'prediction': int(prediction[0]),
+        'status': 'success'
+    })
+
+if __name__ == '__main__':
+    app.run(debug=True)
+                    </code>
+                </pre>
+                
+                <div class="project-actions">
+                    <a href="https://github.com/PrinH/churn-prediction-model" target="_blank" class="btn primary-btn">View Code (GitHub)</a>
+                    <a href="https://churn-demo.vercel.add/"  target="_blank" class="btn secondary-btn">Live Demo (ถ้ามี)</a>
+                </div>
+            </div>
+        </section>
+        </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Prin H| ติดต่อ: [Khunchaiprin@gmail.com ]</p>
+    </footer>
+
+</body>
+</html>
